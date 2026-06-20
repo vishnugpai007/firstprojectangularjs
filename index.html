@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html ng-app="bikeStore">
+<head>
+    <meta charset="UTF-8">
+    <title>Bike Purchase Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body ng-controller="BikeController">
+
+<header>
+    <h1>🏍 Bike Showroom</h1>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#cart">Cart</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+    <div class="search-box">
+        <input type="text" ng-model="searchBike" placeholder="Search Bikes">
+    </div>
+
+    <h2>Available Bikes</h2>
+
+    <div class="bike-card" ng-repeat="bike in bikes | filter:searchBike">
+
+        <img ng-src="{{bike.image}}" alt="{{bike.name}}">
+
+        <h3>{{bike.name}}</h3>
+
+        <p><strong>Details:</strong> {{bike.details}}</p>
+
+        <p class="price">Price: ₹{{bike.price}}</p>
+
+        <p class="discount">Discount: {{bike.discount}}%</p>
+
+        <p>
+            <strong>
+                Final Price:
+                ₹{{bike.price - (bike.price * bike.discount / 100)}}
+            </strong>
+        </p>
+
+        <button class="add-btn" ng-click="addToCart(bike)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="cart" id="cart">
+
+        <h2>🛒 Shopping Cart</h2>
+
+        <ul>
+            <li ng-repeat="item in cart track by $index">
+
+                {{item.name}}
+                - ₹{{item.price - (item.price * item.discount / 100)}}
+
+                <button class="delete-btn" ng-click="removeFromCart($index)">
+                    Delete
+                </button>
+
+            </li>
+        </ul>
+
+        <h3>Total: ₹{{getTotal()}}</h3>
+
+        <button class="order-btn" ng-click="placeOrder()">
+            Place Order
+        </button>
+
+        <p class="success-msg">{{orderMessage}}</p>
+
+    </div>
+
+</div>
+
+<footer id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: superbikes2026@gmail.com</p>
+    <p>Phone: 9230838944</p>
+    <p>Address: Kochi, Kerala</p>
+    <p>Copyright©</p>
+</footer>
+
+</body>
+</html>
